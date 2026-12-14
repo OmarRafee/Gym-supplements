@@ -31,9 +31,8 @@ export default function ScrollScrubVideo({ src, poster, label, scrollTrigger }: 
       tween?.kill();
       video.pause();
 
-      // The requested hero sequence is the second half of the supplied film.
-      const segmentStart = video.duration * 0.5;
-      video.currentTime = segmentStart;
+      // The supplied hero asset is already trimmed to the first half of the original film.
+      video.currentTime = 0;
       tween = gsap.to(video, {
         currentTime: video.duration,
         ease: "none",
