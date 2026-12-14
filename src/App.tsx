@@ -251,6 +251,14 @@ function App() {
           .from(bottleRef.current, { y: 24, opacity: 0, duration: 0.9, ease: "power2.out" }, "-=0.35");
         gsap.to(".visual-orbit.orbit-one", { scale: 1.035, opacity: 0.72, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
         gsap.to(".hero-visual:before", { yPercent: -8, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
+        if (bottleRef.current) {
+          gsap.fromTo(bottleRef.current,
+            { rotationY: -9, rotationZ: 2, scale: 0.96 },
+            { rotationY: 12, rotationZ: -3, scale: 1.055, x: 10, y: -8, ease: "none",
+              scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 } }
+          );
+          gsap.to(".musashi-product-image", { y: -11, rotationZ: 1.1, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        }
         gsap.to(".ticker-track", { xPercent: -25, duration: 24, repeat: -1, ease: "none" });
         gsap.utils.toArray<HTMLElement>(".strength-signs article, .motivation-note, .product-card, .trust-strip > div, .journal-card, .faq-list details, .reveal").forEach((element,index) => {
           gsap.from(element, { y: 30, opacity: 0, duration: 0.7, delay: (index % 4) * 0.035, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 91%", once: true } });
@@ -820,14 +828,14 @@ function App() {
             </div>
             <div className="hero-visual">
               <div className="hero-product-label"><span>{tr("PERFORMANCE / FORMULA 01","الأداء / التركيبة ٠١")}</span><span>{tr("PROTEIN × CREATINE","بروتين × كرياتين")}</span></div>
-              <div className="glass-molecule-scene" ref={bottleRef} role="group" aria-label={tr("Abstract glass molecule representing sports nutrition", "تركيب جزيئي زجاجي مجرد يرمز للتغذية الرياضية")}>
-                <div className="molecule-orbit molecule-orbit-one"/><div className="molecule-orbit molecule-orbit-two"/><div className="molecule-orbit molecule-orbit-three"/>
-                <div className="molecule-bond bond-one"/><div className="molecule-bond bond-two"/><div className="molecule-bond bond-three"/>
-                <div className="molecule-node molecule-core"><span>M</span><i/></div>
-                <div className="molecule-node molecule-node-one"><span>P</span></div><div className="molecule-node molecule-node-two"><span>Cr</span></div><div className="molecule-node molecule-node-three"><span>+</span></div>
-                <div className="molecule-data molecule-data-protein"><b>30<span>G</span></b><small>{tr("PROTEIN","بروتين")}</small></div>
-                <div className="molecule-data molecule-data-serves"><b>19</b><small>{tr("SERVES","حصة")}</small></div>
-                <div className="molecule-scene-caption"><span>01</span><span>{tr("RECOVERY, IN MOTION","التعافي في حركة")}</span><i/></div>
+              <div className="creatine-photo-stage" role="group" aria-label={tr("MUSASHI High Protein and Creatine product showcase", "عرض منتج موساشي بروتين عالي وكرياتين")}>
+                <div className="product-aura product-aura-one" aria-hidden="true"/>
+                <div className="product-aura product-aura-two" aria-hidden="true"/>
+                <div className="musashi-3d-object" ref={bottleRef}>
+                  <img className="musashi-product-image" src={import.meta.env.BASE_URL + "musashi-product.svg"} alt="MUSASHI Recover High Protein + Creatine 900g" width="720" height="840" loading="eager" fetchPriority="high" decoding="async"/>
+                </div>
+                <div className="product-ground-glow" aria-hidden="true"/>
+                <span className="product-image-caption">{tr("MUSASHI RECOVER · 900G", "موساشي ريكفر · ٩٠٠ جم")}</span>
               </div>
               <span className="scroll-cue"><ArrowDown size={14}/> {tr("SCROLL TO EXPLORE THE FORMULA","مرر لاستكشاف التركيبة")}</span>
             </div>
