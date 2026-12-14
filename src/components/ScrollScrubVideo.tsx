@@ -30,7 +30,10 @@ export default function ScrollScrubVideo({ src, poster, label, scrollTrigger }: 
       tween?.scrollTrigger?.kill();
       tween?.kill();
       video.pause();
-      video.currentTime = 0;
+
+      // The requested hero sequence is the second half of the supplied film.
+      const segmentStart = video.duration * 0.5;
+      video.currentTime = segmentStart;
       tween = gsap.to(video, {
         currentTime: video.duration,
         ease: "none",
@@ -42,11 +45,18 @@ export default function ScrollScrubVideo({ src, poster, label, scrollTrigger }: 
           invalidateOnRefresh: true,
         },
       });
+
+      setFailed(false);
       setReady(true);
       ScrollTrigger.refresh();
     };
 
-    const onError = () => setFailed(true);
+    const onError = () => {
+      if (disposed) return;
+      setReady(false);
+      setFailed(true);
+    };
+
     video.addEventListener("loadedmetadata", setupScrollScrub);
     video.addEventListener("error", onError);
     if (video.readyState >= 1) setupScrollScrub();
@@ -63,7 +73,12 @@ export default function ScrollScrubVideo({ src, poster, label, scrollTrigger }: 
 
   return (
     <div className="scroll-scrub-video" role="group" aria-label={label}>
-      <div className="scroll-scrub-video__glow" aria-hidden="true" />
+      <img
+        className={`scroll-scrub-video__fallback${ready && !failed ? " is-hidden" : ""}`}
+        src={poster}
+        alt={label}
+        aria-hidden={ready && !failed}
+      />
       <video
         ref={videoRef}
         className={`scroll-scrub-video__media${ready && !failed ? " is-ready" : ""}`}
@@ -75,7 +90,7 @@ export default function ScrollScrubVideo({ src, poster, label, scrollTrigger }: 
         disablePictureInPicture
         aria-label={label}
       />
-      {failed && <img className="scroll-scrub-video__fallback" src={poster} alt={label} />}
+      <div className="scroll-scrub-video__glow" aria-hidden="true" />
       <div className="scroll-scrub-video__shade" aria-hidden="true" />
       <span className="scroll-scrub-video__hint">SCROLL TO PLAY · SCROLL UP TO REWIND</span>
     </div>
