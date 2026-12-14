@@ -6,7 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check, Dumbbell, Flame, Menu, Minu
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
-import Musashi3DViewer from "./components/Musashi3DViewer";
+import ScrollScrubVideo from "./components/ScrollScrubVideo";
 import { calculateCartSummary, normalizeCouponPreview } from "./lib/store-math.mjs";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -248,7 +248,7 @@ function App() {
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro.from(".nav-inner", { y: -18, opacity: 0, duration: 0.65 })
           .from(".hero-copy > *", { y: 24, opacity: 0, duration: 0.65, stagger: 0.09 }, "-=0.25")
-          .from(".musashi-3d-viewer", { y: 24, opacity: 0, duration: 0.9, ease: "power2.out" }, "-=0.35");
+          .from(".scroll-scrub-video", { y: 24, opacity: 0, duration: 0.9, ease: "power2.out" }, "-=0.35");
         gsap.to(".visual-orbit.orbit-one", { scale: 1.035, opacity: 0.72, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
         gsap.to(".hero-visual:before", { yPercent: -8, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
         gsap.to(".ticker-track", { xPercent: -25, duration: 24, repeat: -1, ease: "none" });
@@ -820,10 +820,10 @@ function App() {
             </div>
             <div className="hero-visual">
               <div className="hero-product-label"><span>{tr("PERFORMANCE / FORMULA 01","الأداء / التركيبة ٠١")}</span><span>{tr("PROTEIN × CREATINE","بروتين × كرياتين")}</span></div>
-              <Musashi3DViewer
-                modelUrl={`${import.meta.env.BASE_URL}models/musashi.glb`}
-                fallbackUrl={`${import.meta.env.BASE_URL}musashi-product.svg`}
-                label="MUSASHI Recover High Protein + Creatine 900g"
+              <ScrollScrubVideo
+                src={`${import.meta.env.BASE_URL}videos/watermarked_preview.mp4`}
+                poster={`${import.meta.env.BASE_URL}musashi-product.svg`}
+                label="MUSASHI performance nutrition product film"
                 scrollTrigger={heroRef}
               />
               <span className="scroll-cue"><ArrowDown size={14}/> {tr("SCROLL TO EXPLORE THE FORMULA","مرر لاستكشاف التركيبة")}</span>
