@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check, Dumbbell, Flame, Menu, Minu
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isSupabaseConfigured, supabase } from "./lib/supabase";
+import Musashi3DViewer from "./components/Musashi3DViewer";
 import { calculateCartSummary, normalizeCouponPreview } from "./lib/store-math.mjs";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -71,7 +72,6 @@ const toLocalDateTime = (value?: string | null) => { if (!value) return ""; cons
 
 function App() {
   const heroRef = useRef<HTMLElement>(null);
-  const bottleRef = useRef<HTMLDivElement>(null);
   const theme = "dark";
   const [language, setLanguage] = useState<"en"|"ar">(() => window.localStorage.getItem("musashi-language") === "ar" ? "ar" : "en");
   const isArabic = language === "ar";
@@ -248,17 +248,9 @@ function App() {
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro.from(".nav-inner", { y: -18, opacity: 0, duration: 0.65 })
           .from(".hero-copy > *", { y: 24, opacity: 0, duration: 0.65, stagger: 0.09 }, "-=0.25")
-          .from(bottleRef.current, { y: 24, opacity: 0, duration: 0.9, ease: "power2.out" }, "-=0.35");
+          .from(".musashi-3d-viewer", { y: 24, opacity: 0, duration: 0.9, ease: "power2.out" }, "-=0.35");
         gsap.to(".visual-orbit.orbit-one", { scale: 1.035, opacity: 0.72, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
         gsap.to(".hero-visual:before", { yPercent: -8, ease: "none", scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 } });
-        if (bottleRef.current) {
-          gsap.fromTo(bottleRef.current,
-            { rotationY: -9, rotationZ: 2, scale: 0.96 },
-            { rotationY: 12, rotationZ: -3, scale: 1.055, x: 10, y: -8, ease: "none",
-              scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 } }
-          );
-          gsap.to(".musashi-product-image", { y: -11, rotationZ: 1.1, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
-        }
         gsap.to(".ticker-track", { xPercent: -25, duration: 24, repeat: -1, ease: "none" });
         gsap.utils.toArray<HTMLElement>(".strength-signs article, .motivation-note, .product-card, .trust-strip > div, .journal-card, .faq-list details, .reveal").forEach((element,index) => {
           gsap.from(element, { y: 30, opacity: 0, duration: 0.7, delay: (index % 4) * 0.035, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 91%", once: true } });
@@ -828,15 +820,12 @@ function App() {
             </div>
             <div className="hero-visual">
               <div className="hero-product-label"><span>{tr("PERFORMANCE / FORMULA 01","الأداء / التركيبة ٠١")}</span><span>{tr("PROTEIN × CREATINE","بروتين × كرياتين")}</span></div>
-              <div className="creatine-photo-stage" role="group" aria-label={tr("MUSASHI High Protein and Creatine product showcase", "عرض منتج موساشي بروتين عالي وكرياتين")}>
-                <div className="product-aura product-aura-one" aria-hidden="true"/>
-                <div className="product-aura product-aura-two" aria-hidden="true"/>
-                <div className="musashi-3d-object" ref={bottleRef}>
-                  <img className="musashi-product-image" src={import.meta.env.BASE_URL + "musashi-product.svg"} alt="MUSASHI Recover High Protein + Creatine 900g" width="720" height="840" loading="eager" fetchPriority="high" decoding="async"/>
-                </div>
-                <div className="product-ground-glow" aria-hidden="true"/>
-                <span className="product-image-caption">{tr("MUSASHI RECOVER · 900G", "موساشي ريكفر · ٩٠٠ جم")}</span>
-              </div>
+              <Musashi3DViewer
+                modelUrl={`${import.meta.env.BASE_URL}models/musashi.glb`}
+                fallbackUrl={`${import.meta.env.BASE_URL}musashi-product.svg`}
+                label="MUSASHI Recover High Protein + Creatine 900g"
+                scrollTrigger={heroRef}
+              />
               <span className="scroll-cue"><ArrowDown size={14}/> {tr("SCROLL TO EXPLORE THE FORMULA","مرر لاستكشاف التركيبة")}</span>
             </div>
           </div>
